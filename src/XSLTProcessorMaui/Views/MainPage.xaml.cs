@@ -30,19 +30,19 @@ public partial class MainPage : DigitalProductionMainPage
 		App.Window.MaximumHeight	= App.Window.Height;
 	}
 
-	async void OnSettings(object sender, EventArgs eventArgs)
+	async void OnSettings(object? sender, EventArgs eventArgs)
 	{
 		SettingsView view = new(new SettingsViewModel());
 		_ = await Shell.Current.ShowPopupAsync<bool>(view, new PopupOptions { CanBeDismissedByTappingOutsideOfPopup = false, Shape = null, Shadow = null });
 	}
 
-	async void OnAbout(object sender, EventArgs eventArgs)
+	async void OnAbout(object? sender, EventArgs eventArgs)
 	{
 		AboutView1 view = new(new AboutViewModel(true));
 		_ = await Shell.Current.ShowPopupAsync<bool>(view, new PopupOptions { CanBeDismissedByTappingOutsideOfPopup = false, Shape = null, Shadow = null });
 	}
 
-	public async void OnBrowseForXmlInputFile(object sender, EventArgs eventArgs)
+	public async void OnBrowseForXmlInputFile(object? sender, EventArgs eventArgs)
 	{
 		PickOptions pickOptions = new()
 		{
@@ -56,7 +56,7 @@ public partial class MainPage : DigitalProductionMainPage
 		}
 	}
 
-	public async void OnBrowseForXsltFile(object sender, EventArgs eventArgs)
+	public async void OnBrowseForXsltFile(object? sender, EventArgs eventArgs)
 	{
 		PickOptions pickOptions = new()
 		{
@@ -70,7 +70,7 @@ public partial class MainPage : DigitalProductionMainPage
 		}
 	}
 
-	private async void OnBrowseForOutputDirectory(object sender, EventArgs eventArgs)
+	private async void OnBrowseForOutputDirectory(object? sender, EventArgs eventArgs)
 	{
 		CancellationToken cancellationToken = new();
 		FolderPickerResult folderResult = await FolderPicker.PickAsync(OutputDirectoryEntry.Text, cancellationToken);
@@ -80,7 +80,7 @@ public partial class MainPage : DigitalProductionMainPage
 		}
 	}
 
-	public async void OnBrowseForPostProcessor(object sender, EventArgs eventArgs)
+	public async void OnBrowseForPostProcessor(object? sender, EventArgs eventArgs)
 	{
 		PickOptions pickOptions = new() { PickerTitle = "Select a Postprocessor" };
 		FileResult? result = await BrowseForFile(pickOptions);
@@ -131,7 +131,7 @@ public partial class MainPage : DigitalProductionMainPage
 		await Shell.Current.ShowPopupAsync<bool>(view, new PopupOptions { CanBeDismissedByTappingOutsideOfPopup = false, Shape = null, Shadow = null });
 	}
 
-	private void FlagPropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs propertyChangedEventArgs)
+	private void FlagPropertyChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs propertyChangedEventArgs)
 	{
 		if (sender is Label label && label.Text == "Close")
 		{
